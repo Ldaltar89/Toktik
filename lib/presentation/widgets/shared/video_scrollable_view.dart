@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:toktik/domain/entities/videos_post.dart';
 import 'package:toktik/presentation/widgets/shared/video_buttons.dart';
+import 'package:toktik/presentation/widgets/video/fullScreen_player.dart';
 
 class VideoScrollableView extends StatelessWidget {
   final List<VideosPost> videos;
@@ -18,6 +19,12 @@ class VideoScrollableView extends StatelessWidget {
         final VideosPost videoPost = videos[index];
         return Stack(
           children: [
+            SizedBox.expand(
+              child: FullScreenPlayer(
+                videoUrl: videoPost.videoUrl,
+                caption: videoPost.caption,
+              ),
+            ),
             //Video Player + gradiente
 
             //Botones

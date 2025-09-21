@@ -10,8 +10,6 @@ class DiscoverProvider extends ChangeNotifier {
   List<VideosPost> videos = [];
 
   Future<void> loadNextPage() async {
-    await Future.delayed(Duration(seconds: 2));
-
     final List<VideosPost> newVideos = videoPosts
         .map((video) => LocalVideoModel.fromJson(video).toVideosPostEntity())
         .toList();
